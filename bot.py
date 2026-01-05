@@ -29,4 +29,21 @@ def save_db(data):
 # ----------------- FORCE JOIN CHECK -----------------
 async def is_joined(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
-    for
+    async def is_joined(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+
+    try:
+        # Pehla channel check
+        member1 = await context.bot.get_chat_member(1003314238847, user_id)
+        if member1.status in ["left", "kicked"]:
+            return False
+
+        # Dusra channel check
+        member2 = await context.bot.get_chat_member(1003569073647, user_id)
+        if member2.status in ["left", "kicked"]:
+            return False
+
+    except:
+        return False
+
+    return True
